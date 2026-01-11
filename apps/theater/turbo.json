@@ -1,0 +1,15 @@
+{
+  "$schema": "../../node_modules/turbo/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "dev": {
+      "persistent": true,
+      "cache": false,
+      "interruptible": false,
+      "interactive": false
+    },
+    "build": {
+      "outputs": [".output/**", ".tanstack/**"]
+    }
+  }
+}

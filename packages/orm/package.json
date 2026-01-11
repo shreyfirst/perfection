@@ -1,0 +1,50 @@
+{
+  "name": "@olive/orm",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./entities": {
+      "import": "./dist/entities/index.js",
+      "types": "./dist/entities/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsdown && (ls src/migrations/*.ts 2>/dev/null && tsdown --config tsdown.migrations.config.ts || true)",
+    "build:orm": "tsdown",
+    "build:migrations": "tsdown --config tsdown.migrations.config.ts",
+    "typecheck": "tsc --noEmit",
+    "migration:create": "mikro-orm migration:create && pnpm build:migrations",
+    "migration:up": "mikro-orm migration:up && pnpm build:migrations",
+    "migration:down": "mikro-orm migration:down && pnpm build:migrations",
+    "migration:list": "mikro-orm migration:list && pnpm build:migrations",
+    "migration:pending": "mikro-orm migration:pending && pnpm build:migrations",
+    "migration:fresh": "mikro-orm migration:fresh && pnpm build:migrations",
+    "migration:debug": "mikro-orm debug && pnpm build:migrations"
+  },
+  "dependencies": {
+    "@mikro-orm/cli": "^6.6.3",
+    "@mikro-orm/core": "^6.6.3",
+    "@mikro-orm/migrations": "^6.6.3",
+    "@mikro-orm/postgresql": "^6.6.3",
+    "@olive/env": "workspace:*",
+    "@oxc-project/runtime": "^0.107.0",
+    "ulid": "^3.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.6",
+    "tsdown": "^0.19.0",
+    "typescript": "^5.9.3"
+  },
+  "mikro-orm": {
+    "useTsNode": true,
+    "configPaths": [
+      "./src/mikro-orm.config.ts",
+      "./dist/mikro-orm.config.mjs"
+    ]
+  }
+}

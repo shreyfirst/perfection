@@ -1,0 +1,54 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(ls:*)",
+      "Bash(pnpm list:*)",
+      "Bash(pnpm install)",
+      "Bash(pnpm dlx ultracite:*)",
+      "Bash(pnpm knip:*)",
+      "WebFetch(domain:*)",
+      "WebSearch"
+    ],
+    "deny": [
+      "Edit(*routeTree.gen.ts)",
+      "Write(**/*/migrations/**/*)",
+      "Edit(**/*/migrations/**/*)",
+      "Edit(**/*/tsconfig.ts)",
+      "Edit(**/*/tsdown.*.ts)",
+      "Edit(**/*/dist/**/*)",
+      "Edit(**/*/node_modules/**/*)",
+      "Edit(**/*/pnpm-lock.yaml)",
+      "Edit(**/*/package-lock.json)",
+      "Edit(**/*/pnpm-workspace.yaml)"
+    ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "file_path=$(cat | jq -r '.tool_input.file_path // empty') && [ -n \"$file_path\" ] && output=$(pnpm dlx ultracite fix \"$file_path\" 2>&1) && if [ -n \"$output\" ]; then echo \"$output\" | jq -Rs '{hookSpecificOutput: {hookEventName: \"PostToolUse\", additionalContext: .}}'; fi || true",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "file_path=$(cat | jq -r '.tool_input.file_path // empty') && [[ \"$file_path\" == *.ts || \"$file_path\" == *.tsx ]] && errors=$(pnpm typecheck --output-logs=errors-only 2>&1 | grep -E '(error TS|warning TS)') && if [ -n \"$errors\" ]; then echo \"$errors\" | jq -Rs '{hookSpecificOutput: {hookEventName: \"PostToolUse\", additionalContext: .}}'; fi || true",
+            "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "file_path=$(cat | jq -r '.tool_input.file_path // empty') && [[ \"$file_path\" == *.ts || \"$file_path\" == *.tsx ]] && issues=$(pnpm knip 2>&1 | grep -vE '^(>|$)' | grep -v 'knip$') && if [ -n \"$issues\" ]; then echo \"$issues\" | jq -Rs '{hookSpecificOutput: {hookEventName: \"PostToolUse\", additionalContext: (\"knip: \" + .)}}'; fi || true",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

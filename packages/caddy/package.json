@@ -1,0 +1,16 @@
+{
+  "name": "@olive/caddy",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "run": "caddy run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.26.0",
+  "engines": {
+    "node": "22.21.1"
+  },
+  "devDependencies": {}
+}

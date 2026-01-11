@@ -1,0 +1,19 @@
+{
+  "name": "@olive/dispatch",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch dist/index.mjs",
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@olive/bkrd": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.6",
+    "tsdown": "^0.19.0",
+    "typescript": "^5.9.3"
+  }
+}

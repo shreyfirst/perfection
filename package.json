@@ -1,0 +1,40 @@
+{
+  "name": "olive-boilerplate-v1",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo daemon clean; turbo watch dev --filter='./apps/*'",
+    "dev:controlplane": "turbo watch dev --filter=controlplane",
+    "dev:theater": "turbo watch dev --filter=theater",
+    "dev:staging": "turbo watch dev --filter='./apps/*'",
+    "typecheck": "turbo run typecheck",
+    "migration:up": "turbo run migration:up",
+    "migration:create": "turbo run migration:create",
+    "caddy:run": "caddy run",
+    "prepare": "husky",
+    "lf": "ultracite fix",
+    "knip": "knip",
+    "encrypt": "dotenvx encrypt --env-file .env.dev --env-keys-file .env.keys",
+    "decrypt": "dotenvx decrypt --env-file .env.dev --env-keys-file .env.keys",
+    "encrypt:all": "dotenvx encrypt --env-file .env.dev --env-keys-file .env.keys && dotenvx encrypt --env-file .env.staging --env-keys-file .env.keys && dotenvx encrypt --env-file .env.prod --env-keys-file .env.keys",
+    "decrypt:all": "dotenvx decrypt --env-file .env.dev --env-keys-file .env.keys && dotenvx decrypt --env-file .env.staging --env-keys-file .env.keys && dotenvx decrypt --env-file .env.prod --env-keys-file .env.keys"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.26.0",
+  "engines": {
+    "node": "22.21.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.11",
+    "@dotenvx/dotenvx": "^1.51.4",
+    "@types/node": "^25.0.6",
+    "husky": "^9.1.7",
+    "knip": "^5.80.2",
+    "turbo": "^2.7.3",
+    "typescript": "^5.9.3",
+    "ultracite": "^7.0.11"
+  }
+}

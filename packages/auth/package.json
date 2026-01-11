@@ -1,0 +1,36 @@
+{
+  "name": "@olive/auth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/auth.mjs",
+      "types": "./dist/auth.d.mts"
+    },
+    "./client": {
+      "import": "./dist/client.mjs",
+      "types": "./dist/client.d.mts"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "migration:create": "better-auth generate --yes",
+    "migration:up": "better-auth migrate --yes"
+  },
+  "dependencies": {
+    "@better-auth/cli": "^1.4.10",
+    "@olive/env": "workspace:*",
+    "@olive/mailer": "workspace:*",
+    "@olive/orm": "workspace:*",
+    "better-auth": "^1.4.10",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.6",
+    "@types/pg": "^8.16.0",
+    "tsdown": "^0.19.0",
+    "typescript": "^5.9.3"
+  }
+}

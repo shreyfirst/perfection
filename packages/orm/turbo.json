@@ -1,0 +1,17 @@
+{
+  "$schema": "../../node_modules/turbo/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "migration:up": {
+      "dependsOn": [
+        "^build",
+        "build",
+        "^migration:up",
+        "@olive/database#migration:up"
+      ]
+    },
+    "migration:create": {
+      "dependsOn": ["^build", "build", "^migration:create"]
+    }
+  }
+}

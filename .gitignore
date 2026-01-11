@@ -1,0 +1,9 @@
+node_modules
+.turbo
+dist
+
+# Environment secrets
+.env.keys
+
+# PostgreSQL data volume
+pdata/

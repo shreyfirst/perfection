@@ -1,0 +1,12 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "dev": {
+      "dependsOn": ["^build", "build", "@olive/database#up"],
+      "persistent": true,
+      "cache": false,
+      "interruptible": true
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "ui": "tui",
+  "globalDependencies": [".env*", ".env.keys"],
+  "globalEnv": ["DOTENV_PRIVATE_KEY_*", "PUBLIC_OLIVE_ENV"],
+  "globalPassThroughEnv": ["DOTENV_PRIVATE_KEY_*", "OLIVE_ENV"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "cache": true
+    },
+    "@olive/database#migration:up": {
+      "cache": false,
+      "persistent": false,
+      "interruptible": false
+    },
+    "migration:up": {
+      "dependsOn": ["^migration:up"]
+    },
+    "migration:create": {
+      "dependsOn": ["^migration:create"]
+    },
+    "@olive/caddy#run": {
+      "cache": false,
+      "persistent": false,
+      "interruptible": false
+    },
+    "@olive/database#up": {
+      "cache": false,
+      "persistent": false,
+      "interruptible": false
+    },
+    "dev": {
+      "dependsOn": ["^build", "@olive/caddy#run"],
+      "persistent": true,
+      "cache": false
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    }
+  }
+}

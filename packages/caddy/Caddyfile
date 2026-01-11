@@ -1,0 +1,9 @@
+dev.olive.work {
+    tls internal
+    reverse_proxy localhost:3000
+}
+
+api.dev.olive.work {
+    tls internal
+    reverse_proxy localhost:3001
+}
